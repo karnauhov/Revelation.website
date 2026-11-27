@@ -58,10 +58,10 @@ globalThis.revelationRoadmapMilestones = {
       15.2797
     ],
     "text": {
-      "en": "Search Old Testament allusions and resume reading.",
-      "es": "Buscar alusiones del Antiguo Testamento y retomar la lectura.",
-      "uk": "Шукати старозавітні алюзії та повертатися до місця читання.",
-      "ru": "1.0.9: искать ветхозаветные аллюзии и восстанавливать место чтения."
+      "en": "Search for Old Testament allusions.",
+      "es": "Buscar alusiones del Antiguo Testamento.",
+      "uk": "Шукати старозавітні алюзії.",
+      "ru": "1.0.9: искать ветхозаветные аллюзии."
     }
   },
   "A5": {
