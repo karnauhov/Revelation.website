@@ -170,10 +170,10 @@ globalThis.revelationRoadmapMilestones = {
       26.1937
     ],
     "text": {
-      "en": "Test the study format on Revelation 1:1-3 with allusion search.",
-      "es": "Probar el formato con Apocalipsis 1:1-3 y la búsqueda de alusiones.",
-      "uk": "Перевірити формат на Об’явленні 1:1-3 разом із пошуком алюзій.",
-      "ru": "1.0.9: подготовить образец Откровения 1:1-3 и проверить формат с поиском аллюзий."
+      "en": "1.0.9: The four-language Introduction to Revelation 1:1-3 has passed review.",
+      "es": "1.0.9: Aprobada la Introducción a Apocalipsis 1:1-3 en cuatro idiomas.",
+      "uk": "1.0.9: затверджено розбір Об’явлення 1:1-3 у «Вступі» чотирма мовами.",
+      "ru": "1.0.9: принято «Вступление» по Откровению 1:1-3 на четырёх языках."
     }
   },
   "S4": {
@@ -186,10 +186,10 @@ globalThis.revelationRoadmapMilestones = {
       26.1937
     ],
     "text": {
-      "en": "Publish the first complete seven-stage study of Revelation 1:1-3.",
-      "es": "Publicar el primer estudio completo de Apocalipsis 1:1-3 en siete etapas.",
-      "uk": "Опублікувати перший повний розбір Об’явлення 1:1-3 за сімома етапами.",
-      "ru": "1.0.10: выпустить первый полный пакет 1:1-3 после всех семи фаз и проверки."
+      "en": "1.0.9: Complete and publish the research package for Revelation 1:1-3.",
+      "es": "1.0.9: Completar y publicar el material de estudio de Apocalipsis 1:1-3.",
+      "uk": "1.0.9: завершити й опублікувати дослідницький пакет Об’явлення 1:1-3.",
+      "ru": "1.0.9: завершить и выпустить исследовательский пакет 1:1-3."
     }
   },
   "S5": {
@@ -202,15 +202,15 @@ globalThis.revelationRoadmapMilestones = {
       26.1937
     ],
     "text": {
-      "en": "Finish Revelation 1:1-8 with sources and supporting materials.",
-      "es": "Completar Apocalipsis 1:1-8 con fuentes y materiales de apoyo.",
-      "uk": "Завершити Об’явлення 1:1-8 із джерелами й супровідними матеріалами.",
-      "ru": "1.0.11: завершить полный пролог 1:1-8 с сопутствующими материалами."
+      "en": "1.0.10: Add Revelation 1:4-8 and publish the full prologue.",
+      "es": "1.0.10: Añadir Apocalipsis 1:4-8 y publicar el prólogo completo.",
+      "uk": "1.0.10: додати розбір Об’явлення 1:4-8 і випустити весь пролог.",
+      "ru": "1.0.10: добавить разбор 1:4-8 и выпустить полный пролог 1:1-8."
     }
   },
   "S6": {
     "wide": [
-      70.6667,
+      62.3333,
       27.0866
     ],
     "narrow": [
@@ -218,10 +218,10 @@ globalThis.revelationRoadmapMilestones = {
       26.1937
     ],
     "text": {
-      "en": "Publish studies of the seven churches in small groups.",
-      "es": "Publicar en pequeños grupos los estudios de las siete iglesias.",
-      "uk": "Випускати розбори послань семи церквам невеликими групами.",
-      "ru": "2027-2029: публиковать проверенные послания семи церквям по одному или небольшими группами."
+      "en": "From 1.0.11: Publish the first passages in the seven churches section.",
+      "es": "Desde 1.0.11: Publicar los primeros pasajes del bloque de las siete iglesias.",
+      "uk": "З 1.0.11: випускати перші розбори блоку про сім церков.",
+      "ru": "С 1.0.11: выпускать первые разборы блока о семи церквях."
     }
   },
   "S7": {
@@ -554,10 +554,10 @@ globalThis.revelationRoadmapMilestones = {
       58.9359
     ],
     "text": {
-      "en": "Review the first full studies in English, Spanish, Ukrainian and Russian.",
-      "es": "Revisar los primeros estudios completos en los cuatro idiomas.",
-      "uk": "Вичитати перші повні розбори чотирма мовами.",
-      "ru": "1.0.10-1.0.11: проверять en/es/uk/ru вместе с первыми полными разборами."
+      "en": "Continue reviewing new study packages in all four languages.",
+      "es": "Seguir revisando los nuevos estudios en los cuatro idiomas.",
+      "uk": "Продовжити вичитку нових розборів чотирма мовами.",
+      "ru": "1.0.10-1.0.11: продолжить вычитку четырёх локалей в новых пакетах."
     }
   },
   "L5": {
