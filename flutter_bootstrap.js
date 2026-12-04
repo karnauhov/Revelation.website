@@ -156,7 +156,7 @@ _flutter.buildConfig = {"engineRevision":"a804b261645ef8c13eb3d5c44a5c2fb0340c55
   let loaderDismissed = false;
   let observer;
   const serviceWorkerVersion =
-    parseServiceWorkerVersion(`"2794934285" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */`) ??
+    parseServiceWorkerVersion(`"2057141291" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */`) ??
     'revelation-files-cache-v1';
   requestProgressFrame();
 
