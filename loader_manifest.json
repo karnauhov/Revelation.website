@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-19T11:31:14Z",
-  "estimated_startup_total_bytes": 5889949,
+  "generated_at_utc": "2026-12-26T11:53:20Z",
+  "estimated_startup_total_bytes": 5890855,
   "navigation_document": {
     "path": "index.html",
     "size_bytes": 1866,
@@ -69,9 +69,9 @@
     },
     {
       "path": "flutter_bootstrap.js",
-      "size_bytes": 13844,
+      "size_bytes": 13843,
       "raw_size_bytes": 54415,
-      "gzip_size_bytes": 13844
+      "gzip_size_bytes": 13843
     },
     {
       "path": "icons/Icon-192.png",
@@ -80,15 +80,15 @@
     },
     {
       "path": "loader_manifest.json",
-      "size_bytes": 1039,
+      "size_bytes": 1038,
       "raw_size_bytes": 5422,
-      "gzip_size_bytes": 1039
+      "gzip_size_bytes": 1038
     },
     {
       "path": "main.dart.js",
-      "size_bytes": 1820713,
-      "raw_size_bytes": 6511277,
-      "gzip_size_bytes": 1820713
+      "size_bytes": 1821621,
+      "raw_size_bytes": 6513680,
+      "gzip_size_bytes": 1821621
     },
     {
       "path": "manifest.json",
