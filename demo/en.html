@@ -1,536 +1,266 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presentation of Revelation - an application for studying the Book of Revelation</title>
-    <link rel="icon" type="image/png" href="../favicon.png"/>
-    <link rel="stylesheet" href="roadmap.css">
-    <script src="roadmap-milestones.js" defer></script>
-    <script src="roadmap.js" defer></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            overflow-x: hidden;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .slide {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 60px 0;
-            opacity: 0;
-            transform: translateY(50px);
-            animation: fadeInUp 1s ease-out forwards;
-        }
-
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            background: linear-gradient(45deg, #ffd700, #ffed4e);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: #ffd700;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-        }
-
-        h3 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: #ffed4e;
-        }
-
-        p {
-            font-size: 1.3rem;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-            max-width: 800px;
-        }
-
-        .subtitle {
-            font-size: 1.5rem;
-            opacity: 0.9;
-            margin-bottom: 2rem;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
-        }
-
-        .feature-card {
-            background: rgba(255,255,255,0.1);
-            padding: 2rem;
-            border-radius: 15px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        .platform-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .platform-icon {
-            width: 80px;
-            height: 80px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .platform-icon:hover {
-            background: rgba(255,255,255,0.3);
-            transform: scale(1.1);
-        }
-
-        .stats-container {
-            display: flex;
-            justify-content: space-around;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-            gap: 2rem;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 3rem;
-            font-weight: bold;
-            color: #ffd700;
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-
-        .cta-button {
-            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
-            color: white;
-            padding: 15px 30px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            margin: 1rem;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255,107,107,0.4);
-        }
-
-        .mission-section {
-            background: rgba(0,0,0,0.2);
-            padding: 3rem;
-            border-radius: 20px;
-            margin: 2rem 0;
-            border: 2px solid rgba(255,215,0,0.3);
-        }
-
-        .navigation {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 1000;
-        }
-
-        .nav-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.5);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .nav-dot.active {
-            background: #ffd700;
-            transform: scale(1.2);
-        }
-
-        .slide:nth-child(even) {
-            background: rgba(0,0,0,0.1);
-        }
-
-        #language-select {
-            background: #667eea;
-            color: #ffd700;
-            border: 1px solid rgba(255,255,255,0.5);
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 1rem;
-            cursor: pointer;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            h2 { font-size: 2rem; }
-            p { font-size: 1.1rem; }
-            .features-grid { grid-template-columns: 1fr; }
-            .platform-icons { gap: 1rem; }
-            .platform-icon { width: 60px; height: 60px; font-size: 1.5rem; }
-        }
-
-        a:link {
-            color: #FFF176 !important;
-            text-decoration: underline;
-        }
-        a:visited {
-            color: #FDD835 !important;
-        }
-        a:hover,
-        a:focus {
-            color: #FFEA00 !important;
-            text-decoration: none;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presentation of Revelation - an application for studying the Book of Revelation</title>
+<meta name="description" content="Read the Bible, compare manuscripts and discover links between verses. Each video walks you through one feature of Revelation.">
+<link rel="canonical" href="https://www.revelation.website/demo/en.html">
+<link rel="alternate" hreflang="en" href="https://www.revelation.website/demo/en.html">
+<link rel="alternate" hreflang="es" href="https://www.revelation.website/demo/es.html">
+<link rel="alternate" hreflang="ru" href="https://www.revelation.website/demo/ru.html">
+<link rel="alternate" hreflang="uk" href="https://www.revelation.website/demo/uk.html">
+<link rel="icon" href="../favicon.png">
+<meta name="theme-color" content="#fff9ee">
+<script src="appearance.js" defer></script>
+<link rel="stylesheet" href="videos/videos.css">
+<link rel="stylesheet" href="roadmap.css">
+<link rel="stylesheet" href="presentation.css">
+<script src="roadmap-milestones.js" defer></script>
+<script src="roadmap.js" defer></script>
+<script src="videos/videos.js" defer></script>
 </head>
-<body>
-    <div style="display: flex; align-items: center; margin-bottom: 10px; margin-left: 10px;">
-        <img src="world.png" alt="Language" style="width: 24px; height: 24px; margin-right: 5px;">
-        <select id="language-select"></select>
-    </div>
+<body id="title" class="presentation">
+<header class="appbar">
+<div class="wrap bar">
+<button class="round hamburger" aria-label="Menu" aria-controls="sections" aria-expanded="false"><svg class="icon i-menu" aria-hidden="true" focusable="false"><use href="art/controls.svg#menu"/></svg><svg class="icon i-close" aria-hidden="true" focusable="false"><use href="art/controls.svg#close"/></svg></button>
+<a class="brand" href="#title"><img width="46" height="46" src="../assets/assets/images/UI/app_icon.png" alt="">Revelation</a>
+<nav class="tabs" aria-label="Menu" id="sections">
+<a data-section="overview" href="#title" aria-current="page"><svg class="icon i-book" aria-hidden="true" focusable="false"><use href="art/controls.svg#book"/></svg><span>Overview</span></a>
+<a data-section="library" href="videos/en/index.html"><svg class="icon i-video" aria-hidden="true" focusable="false"><use href="art/controls.svg#video"/></svg><span>Videos</span></a>
+<a data-section="about" href="#solution"><svg class="icon i-info" aria-hidden="true" focusable="false"><use href="art/controls.svg#info"/></svg><span>About</span></a>
+<a data-section="road" href="#roadmap"><svg class="icon i-map" aria-hidden="true" focusable="false"><use href="art/controls.svg#map"/></svg><span>Roadmap</span></a>
+</nav>
+<div class="preferences">
+  <div class="language"><svg class="icon i-globe" aria-hidden="true" focusable="false"><use href="art/controls.svg#globe"/></svg><select aria-label="Page language" id="locale"><option lang="en" selected="" value="en">English</option><option lang="es" value="es">Español</option><option lang="ru" value="ru">Русский</option><option lang="uk" value="uk">Українська</option></select><b aria-hidden="true">EN</b><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section class="opening">
+  <h1>Explore the Book <span>of Revelation</span></h1>
+  <p>Read the Bible, compare manuscripts and discover links between verses.</p>
+  <div id="install"><nav class="platforms" aria-label="Open or install">
+<a href="https://www.revelation.website/" class="action filled" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-www"></span><span>Open the app</span></a>
+<a href="https://play.google.com/store/apps/details?id=ai11.link.revelation&amp;hl=en" class="action outlined" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-android"></span><span>Android</span></a>
+<a href="https://apps.microsoft.com/detail/9NXHRR2P4087?hl=en-US&amp;cid=rev109-en-site" class="action outlined" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-windows"></span><span>Windows</span></a>
+<a href="https://snapcraft.io/revelation-x" class="action outlined" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-linux"></span><span>Linux</span></a>
+</nav></div>
+  <img src="art/codex.webp" width="1080" height="720" fetchpriority="high" class="frontispiece" alt="">
+</section>
+<div class="ornament" aria-hidden="true"><i></i></div>
+<section class="showcase" id="videos" aria-labelledby="gallery-title">
+<div class="section-title">
+  <h2 id="gallery-title">Revelation videos</h2>
+  <a class="quiet" href="videos/en/index.html">All videos<svg class="icon i-next" aria-hidden="true" focusable="false"><use href="art/controls.svg#next"/></svg></a>
+</div>
+<div class="gallery" id="gallery" role="region" aria-label="Revelation videos">
+<a href="videos/en/sources.html" class="card sources">
+  <div class="print">
+    <span class="plate" aria-hidden="true"></span>
+    <span class="play"><svg class="icon i-play" aria-hidden="true" focusable="false"><use href="art/controls.svg#play"/></svg></span>
+    <span class="duration">2:00</span>
+  </div>
+  <div class="caption"><h3><span aria-hidden="true" class="glyph g-papyrus"></span><span>Primary Sources</span></h3></div>
+</a>
+<a href="videos/en/dictionary.html" class="card dictionary">
+  <div class="print">
+    <span class="plate" aria-hidden="true"></span>
+    <span class="play"><svg class="icon i-play" aria-hidden="true" focusable="false"><use href="art/controls.svg#play"/></svg></span>
+    <span class="duration">1:34</span>
+  </div>
+  <div class="caption"><h3><span aria-hidden="true" class="glyph g-dictionary"></span><span>Strong’s Dictionary</span></h3></div>
+</a>
+<a href="videos/en/search.html" class="card search">
+  <div class="print">
+    <span class="plate" aria-hidden="true"></span>
+    <span class="play"><svg class="icon i-play" aria-hidden="true" focusable="false"><use href="art/controls.svg#play"/></svg></span>
+    <span class="duration">2:09</span>
+  </div>
+  <div class="caption"><h3><span aria-hidden="true" class="glyph g-search_book"></span><span>Allusion Search</span></h3></div>
+</a>
+<a href="videos/en/reading.html" class="card reading">
+  <div class="print">
+    <span class="plate" aria-hidden="true"></span>
+    <span class="play"><svg class="icon i-play" aria-hidden="true" focusable="false"><use href="art/controls.svg#play"/></svg></span>
+    <span class="duration">2:13</span>
+  </div>
+  <div class="caption"><h3><span aria-hidden="true" class="glyph g-bible"></span><span>Bible</span></h3></div>
+</a>
+</div>
+<div class="pager" id="pager" hidden>
+  <button class="round" id="prev" aria-label="Previous video"><svg class="icon i-back" aria-hidden="true" focusable="false"><use href="art/controls.svg#back"/></svg></button>
+  <div id="count" aria-live="polite"></div>
+  <button class="round" id="next" aria-label="Next video"><svg class="icon i-next" aria-hidden="true" focusable="false"><use href="art/controls.svg#next"/></svg></button>
+</div>
+</section>
+<div class="ornament" aria-hidden="true"><i></i></div>
+<div class="project">
+<section id="solution" class="chapter intro">
+<div class="introduction">
+  <div><h2>About the project</h2><p>Revelation is an open-source educational and missionary project. We help readers explore the Book of Revelation through Scripture and the evidence of early manuscripts.</p></div>
+  <span aria-hidden="true" class="spot lamp"></span>
+</div>
+<div class="features-grid">
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-question" focusable="false"><use href="art/controls.svg#question"></use></svg>Why is it hard to read?</h3>
+<p>Readers interpret the images and prophecies in Revelation in different ways. Even familiar words can vary between translations. How can we tell what the author meant?</p>
+</div>
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-solved" focusable="false"><use href="art/controls.svg#solved"></use></svg>How can Revelation help?</h3>
+<p>Start with a short explanation. To check it for yourself, compare translations, find a word in the manuscript and see where else it appears in the Bible.</p>
+</div>
+</div>
+</section>
+<details class="chapter" id="methodology">
+  <summary><span aria-hidden="true" class="spot book"></span><span>How to study the book</span><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></summary>
+  <div class="chapter-body">
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-book" focusable="false"><use href="art/controls.svg#book"></use></svg>Study Basis</h3>
+<p>The methodology is based on the principle outlined at the very beginning of the book. The principle emphasizes the importance of reading, hearing, and keeping what is written in Revelation.</p>
+<ul>
+<li><strong>Reading</strong> is presented in 2 stages: <b>reading</b> the original sources, and a complete grammatical and syntactic <b>analysis</b> of what is written.</li>
+<li><strong>Hearing (leading to understanding)</strong> is presented in 3 important stages: identifying and analyzing Old Testament <b>allusions</b>, viewing the texts in the light of the life and ministry of <b>Jesus Christ</b>, and searching for <b>structures and connections</b> with other parts of Revelation and the entire Bible.</li>
+<li><strong>Keeping</strong> is presented in 2 stages: understanding how and which prophecies have been fulfilled in the <b>history</b> of the church and all humanity, and which are still awaiting fulfillment. Also, the last but one of the most important stages is aimed at each person looking into their <b>own life</b> in the light of what they have read and understood, to decide whether something needs to be changed in it.</li>
+</ul>
+</div>
+<div class="method-grid"><img alt="Illustration from the preface" loading="lazy" src="../images/preface02.jpg"/>
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-quill" focusable="false"><use href="art/controls.svg#quill"></use></svg>How a study is prepared</h3>
+<p>Each passage has a short explanation and a deeper study. AI agents help compare sources, draft copy and check links. Each published passage goes through all seven stages and a review of the evidence.</p>
+<p>Sources and supporting materials accompany each study. Feedback from readers and targeted review by specialists help where their expertise is most useful.</p>
+</div></div>
+  </div>
+</details>
+<details class="chapter" id="tech">
+  <summary><span aria-hidden="true" class="spot instrument"></span><span>Technological Advantages</span><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></summary>
+  <div class="chapter-body">
+<div class="feature-card">
 
-    <div class="container">
-        <!-- Slide 1: Title -->
-        <div class="slide" id="title">
-            <a href="../index.html" target="_blank"><img src="\assets\assets\images\UI\app_icon.png" width="80%"></a>
-            <h1><a href="../index.html" target="_blank">REVELATION</a></h1>
-            <p class="subtitle">An application for in-depth study of the Book of Revelation.</p>
-            <p>This is an educational and missionary open‑source project aimed at shaping a clearer, Bible‑based understanding of one of the most complex and frequently misunderstood books — the Book of Revelation.</p>
-        </div>
+<h3><img alt="" src="../assets/assets/images/UI/lib_flutter.svg" width="28"/><a href="https://flutter.dev/" rel="noopener" target="_blank">Flutter Framework</a></h3>
+<p>Flutter lets us share the core of the app across devices. Revelation is available on Web, Android, Windows and Linux. iOS and macOS are planned, subject to successful builds and store acceptance.</p>
+</div>
+<p><strong>4 public platforms</strong> · 2 Apple platforms planned</p>
+<nav aria-label="Open or install" class="platforms expanded">
+<a class="action outlined" href="https://www.revelation.website/" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-www"></span><span>Web</span></a>
+<a class="action outlined" href="https://play.google.com/store/apps/details?id=ai11.link.revelation&amp;hl=en" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-android"></span><span>Android</span></a>
+<a class="action outlined" href="https://apps.microsoft.com/detail/9NXHRR2P4087?hl=en-US&amp;cid=rev109-en-site" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-windows"></span><span>Windows</span></a>
+<a class="action outlined" href="https://snapcraft.io/revelation-x" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-linux"></span><span>Linux</span></a>
+<span class="planned">Planned</span>
+<span class="future"><img alt="" height="24" src="ios.svg" width="24"/>iOS</span>
+<span class="future"><img alt="" height="24" src="macos.svg" width="24"/>macOS</span>
+</nav><details id="potential">
+<summary>Potential Audience · 2/3 of the Planet's Population<svg aria-hidden="true" class="icon i-down" focusable="false"><use href="art/controls.svg#down"></use></svg></summary>
+<img alt="Estimated reach by platform" loading="lazy" src="users_per_platform.png"/>
+<p>Approximate user reach through cross-platform capability<br/>
+            Research conducted using: <a href="https://chatgpt.com/share/68527de2-58cc-8008-949b-e810119f42a1" rel="noopener" target="_blank">ChatGPT</a>, <a href="https://grok.com/share/bGVnYWN5_c5546ed0-083a-4386-bfe2-9c33a5bf622a" rel="noopener" target="_blank">Grok3</a>, <a href="https://www.perplexity.ai/search/nuzhno-provesti-issledovanie-o-wylcsw9wQzaXwrIJdNGIdg?0=d" rel="noopener" target="_blank">Perplexity</a></p>
+</details>
+  </div>
+</details>
+<details class="chapter" id="localization">
+  <summary><span aria-hidden="true" class="spot scrolls"></span><span>Multilingual Support</span><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></summary>
+  <div class="chapter-body">
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-globe" focusable="false"><use href="art/controls.svg#globe"></use></svg>Languages, one step at a time</h3>
+<p>The interface is available in English, Spanish, Ukrainian and Russian.</p>
+<p>We aim to offer at least one verified Bible translation for each interface language.</p>
+</div>
+<div class="features-grid">
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-robot" focusable="false"><use href="art/controls.svg#robot"></use></svg>Drafting and checks</h3>
+<p>AI agents help draft translations and check terminology, links and consistency.</p>
+</div>
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-talk" focusable="false"><use href="art/controls.svg#talk"></use></svg>Reader feedback</h3>
+<p>Readers and native speakers can flag unclear wording or suggest improvements where their feedback is most useful.</p>
+</div>
+</div>
+  </div>
+</details>
+<details class="chapter" id="roadmap">
+  <summary><span aria-hidden="true" class="spot chart"></span><span id="roadmap-title">Roadmap</span><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></summary>
+  <div class="chapter-body">
+<div class="roadmap-chart">
+<a class="roadmap-art" href="https://github.com/karnauhov/Revelation/blob/main/ROADMAP.en.md" target="_blank" rel="noopener">
+<picture>
+<source height="733" media="(max-width: 700px)" srcset="roadmap-mobile.svg" width="480"/>
+<img alt="Eight parallel tracks in the Revelation project, from its first releases to the plans ahead. Open the detailed roadmap on GitHub." height="635" loading="lazy" src="roadmap.svg" width="1200"/>
+</picture>
+</a>
+<div class="roadmap-nodes"></div>
+<div class="roadmap-tooltip" hidden="" id="roadmap-tooltip" role="tooltip"></div>
+</div>
+<p class="roadmap-note">Hover over a code or focus it with your keyboard to see a short description. Select it to open the full entry.</p>
+<div class="roadmap-summary">
+<div>
+<h3><svg aria-hidden="true" class="icon i-solved" focusable="false"><use href="art/controls.svg#solved"></use></svg>What’s already available</h3>
+<p>Version 1.0.9 adds <a href="videos/en/search.html">Allusion Search</a>. Choose a passage in Revelation and compare it with similar passages in the Old Testament.</p><p>You can view manuscript facsimiles, look up words in Strong’s Dictionary and read passages side by side. KJV, LXX/TR and the Ukrainian Ohienko Bible with footnotes are available on the web, Android, Windows and Linux.</p>
+</div>
+<div>
+<h3><svg aria-hidden="true" class="icon i-map" focusable="false"><use href="art/controls.svg#map"></use></svg>What comes next</h3>
+<p>Russian and Spanish Bible modules and offline study. The study package on Revelation 1:1-3 is planned for 1.0.9, the full prologue (1:1-8) for 1.0.10, and the first studies in the seven churches section (1:9-3:22) from 1.0.11. Manuscript acquisition and annotation, new languages, outreach and platform work continue in parallel.</p>
+</div>
+</div>
+<p class="roadmap-note">The roadmap shows indicative dates and the conditions that affect them.</p>
+<a class="roadmap-details" href="https://github.com/karnauhov/Revelation/blob/main/ROADMAP.en.md" target="_blank" rel="noopener">Open the detailed roadmap on GitHub</a>
+  </div>
+</details>
+<details class="chapter" id="mission">
+  <summary><span aria-hidden="true" class="spot ship"></span><span>Missionary Project</span><svg class="icon i-down" aria-hidden="true" focusable="false"><use href="art/controls.svg#down"/></svg></summary>
+  <div class="chapter-body">
+<h3><svg aria-hidden="true" class="icon i-dove" focusable="false"><use href="art/controls.svg#dove"></use></svg>"Go and teach all nations"</h3>
+<p>This is not just an application - it is an ambitious missionary project on a global scale.</p>
+<div class="features-grid">
+<div class="feature-card">
 
-        <!-- Slide 2: Problem and Solution -->
-        <div class="slide" id="solution">
-            <h2>Problem and Solution</h2>
-            <p>In light of recent events, more and more people are showing interest in the final prophecies described in Revelation.</p>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>❓ Problem</h3>
-                    <p>The Book of Revelation is one of the most difficult books of the Bible to understand. Its many symbols, prophecies, and images require deep study. However, this seems like a challenging task, considering the differences in doctrines, cultures, customs, generations, and even Bible translations.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>✅ Solution</h3>
-                    <p>The main concept of the Revelation application is to provide users with a structured, authoritative, and accessible tool for both familiarizing themselves with the Book of Revelation and studying it in depth, while avoiding speculative and non-biblical interpretations.</p>
-                </div>
-            </div>
-        </div>
+<h3><img alt="" class="medallion" height="48" src="3angels.png" width="48"/>Three Angels' Message</h3>
+<p>Studying the most important prophecies of the Book of Revelation, including the messages of the three angels</p>
+</div>
+<div class="feature-card">
 
-        <!-- Slide 3: Methodology -->
-        <div class="slide" id="methodology">
-            <h2>Scientific Methodology</h2>
-            <div class="feature-card">
-                <h3>📚 Study Basis</h3>
-                <p>The methodology is based on the principle outlined at the very beginning of the book. The principle emphasizes the importance of reading, hearing, and keeping what is written in Revelation.</p>
-                <p>• <u>Reading</u> is presented in 2 stages: <b>reading</b> the original sources, and a complete grammatical and syntactic <b>analysis</b> of what is written.<br>
-                • <u>Hearing (leading to understanding)</u> is presented in 3 important stages: identifying and analyzing Old Testament <b>allusions</b>, viewing the texts in the light of the life and ministry of <b>Jesus Christ</b>, and searching for <b>structures and connections</b> with other parts of Revelation and the entire Bible.<br> 
-                • <u>Keeping</u> is presented in 2 stages: understanding how and which prophecies have been fulfilled in the <b>history</b> of the church and all humanity, and which are still awaiting fulfillment. Also, the last but one of the most important stages is aimed at each person looking into their <b>own life</b> in the light of what they have read and understood, to decide whether something needs to be changed in it.</p>
-            </div>
-            <p></p>
-            <img src="../images/preface02.jpg" width="50%">
-            <p></p>
-            <div class="feature-card">
-                <h3>📚 How a study is prepared</h3>
-                <p>Each passage has a short explanation and a deeper study. AI agents help compare sources, draft copy and check links. Each published passage goes through all seven stages and a review of the evidence.</p>
-                <p>Sources and supporting materials accompany each study. Feedback from readers and targeted review by specialists help where their expertise is most useful.</p>
-            </div>
-        </div>
+<h3><img alt="" class="medallion" height="48" src="world.png" width="48"/>Global Reach</h3>
+<p>Introducing Christians of all denominations, representatives of other religions, and even non-believers to the message of Revelation</p>
+</div>
+</div>
+<p>Over time we hope to share completed studies in more languages and regions, guided by reader interest and what we can support.</p>
+  </div>
+</details>
+<section id="join" class="chapter intro">
+<div class="introduction">
+  <div><h2>Read, share, or send feedback</h2><p>Try the app and tell us where reading or study could be easier. If a passage helps you, share it with someone who might want to read it too.</p></div>
+  <span aria-hidden="true" class="spot letter"></span>
+</div>
+<div class="detail-grid">
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-help" focusable="false"><use href="art/controls.svg#help"></use></svg>Ways to support the project</h3>
+<ul>
+<li><svg aria-hidden="true" class="icon i-pray" focusable="false"><use href="art/controls.svg#pray"></use></svg><span>Pray for the project</span></li>
+<li><svg aria-hidden="true" class="icon i-share" focusable="false"><use href="art/controls.svg#share"></use></svg><span>Share <a href="https://www.revelation.website/demo/en.html" rel="noopener" target="_blank">this presentation</a></span></li>
+<li><svg aria-hidden="true" class="icon i-pay" focusable="false"><use href="art/controls.svg#pay"></use></svg><span>Become a sponsor via <a href="https://waygiver.com/campaigns/3333" rel="noopener" target="_blank">WayGiver</a></span></li>
+<li><svg aria-hidden="true" class="icon i-code" focusable="false"><use href="art/controls.svg#code"></use></svg><span>Participate in development on <a href="https://github.com/karnauhov/Revelation" rel="noopener" target="_blank">GitHub</a></span></li>
+<li><svg aria-hidden="true" class="icon i-test" focusable="false"><use href="art/controls.svg#test"></use></svg><span>Test the application</span></li>
+<li><svg aria-hidden="true" class="icon i-quill" focusable="false"><use href="art/controls.svg#quill"></use></svg><span>Create content</span></li>
+<li><svg aria-hidden="true" class="icon i-globe" focusable="false"><use href="art/controls.svg#globe"></use></svg><span>Participate in translations</span></li>
+<li><svg aria-hidden="true" class="icon i-talk" focusable="false"><use href="art/controls.svg#talk"></use></svg><span>Report a problem or suggest an improvement on <a href="https://github.com/karnauhov/Revelation/issues" rel="noopener" target="_blank">GitHub</a></span></li>
+</ul>
+</div>
+<div class="feature-card">
+<h3><svg aria-hidden="true" class="icon i-mail" focusable="false"><use href="art/controls.svg#mail"></use></svg>Contacts</h3>
+<p><a href="https://ai11.link" target="_blank" rel="noopener">AI11</a><br/>
+                    Email: <a href="mailto:ok.ai11.link@gmail.com">ok.ai11.link@gmail.com</a><br/>
+                    Phone: <a href="tel:+380677872617">+38 (067) 787-2617</a></p>
+</div>
+</div>
 
-        <!-- Slide 4: Technological Advantages -->
-        <div class="slide" id="tech">
-            <h2>Technological Advantages</h2>
-            <div class="feature-card">
-                <a href="https://flutter.dev/" target="_blank"><img src="../assets/assets/images/UI/lib_flutter.svg" width="64"></a>
-                <h3><a href="https://flutter.dev/" target="_blank">Flutter Framework</a></h3>
-                <p>Flutter lets us share the core of the app across devices. Revelation is available on Web, Android, Windows and Linux. iOS and macOS are planned, subject to successful builds and store acceptance.</p>
-            </div>
-            <div class="platform-icons">
-                <div class="platform-icon" title="Web"><a href="https://www.revelation.website" target="_blank"><img src="web.svg" width="48"></a></div>
-                <div class="platform-icon" title="Android"><a href="https://play.google.com/store/apps/details?id=ai11.link.revelation" target="_blank"><img src="android.svg" width="48"></a></div>
-                <div class="platform-icon" title="Windows"><a href="https://apps.microsoft.com/detail/9nxhrr2p4087" target="_blank"><img src="windows.svg" width="48"></a></div>
-                <div class="platform-icon" title="Linux"><a href="https://snapcraft.io/revelation-x" target="_blank"><img src="linux.svg" width="48"></a></div>
-                <div class="platform-icon" title="iOS (planned)"><img src="ios.svg" width="48"></div>
-                <div class="platform-icon" title="macOS (planned)"><img src="macos.svg" width="48"></div>
-            </div>
-            <p><strong>4 public platforms</strong> · 2 Apple platforms planned</p>
-        </div>
-
-        <!-- Slide 5: Audience Reach -->
-        <div class="slide" id="potential">
-            <h2>Potential Audience <br> 2/3 of the Planet's Population</h2>
-            <img src="users_per_platform.png" width="70%">
-            <p>Approximate user reach through cross-platform capability<br>
-            Research conducted using: <a href="https://chatgpt.com/share/68527de2-58cc-8008-949b-e810119f42a1" target="_blank">ChatGPT</a>, <a href="https://grok.com/share/bGVnYWN5_c5546ed0-083a-4386-bfe2-9c33a5bf622a" target="_blank">Grok3</a>, <a href="https://www.perplexity.ai/search/nuzhno-provesti-issledovanie-o-wylcsw9wQzaXwrIJdNGIdg?0=d" target="_blank">Perplexity</a></p>
-        </div>
-
-        <!-- Slide 6: Localization -->
-        <div class="slide" id="localization">
-            <h2>Multilingual Support</h2>
-            <div class="feature-card">
-                <h3>🌍 Languages, one step at a time</h3>
-                <p>The interface is available in English, Spanish, Ukrainian and Russian.</p>
-                <p>We aim to offer at least one verified Bible translation for each interface language.</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>🤖 Drafting and checks</h3>
-                    <p>AI agents help draft translations and check terminology, links and consistency.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>💬 Reader feedback</h3>
-                    <p>Readers and native speakers can flag unclear wording or suggest improvements where their feedback is most useful.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Slide 7: Roadmap -->
-        <div class="slide" id="roadmap" aria-labelledby="roadmap-title">
-            <h2 id="roadmap-title">Revelation roadmap</h2>
-            <div class="roadmap-chart">
-                <a class="roadmap-art" href="https://github.com/karnauhov/Revelation/blob/main/ROADMAP.en.md">
-                    <picture>
-                        <source media="(max-width: 700px)" srcset="roadmap-mobile.svg" width="480" height="733">
-                        <img src="roadmap.svg" width="1200" height="635" loading="lazy" alt="Eight parallel tracks in the Revelation project, from its first releases to the plans ahead. Open the detailed roadmap on GitHub.">
-                    </picture>
-                </a>
-                <div class="roadmap-nodes"></div>
-                <div class="roadmap-tooltip" id="roadmap-tooltip" role="tooltip" hidden></div>
-            </div>
-            <p class="roadmap-note">Hover over a code or focus it with your keyboard to see a short description. Select it to open the full entry.</p>
-            <div class="roadmap-summary">
-                <div>
-                    <h3>What’s already available</h3>
-                    <p>From the first Android release in 2025 to 1.0.8: manuscript facsimiles, Strong’s dictionary and parallel Bible reading. The app is available on Web, Android, Windows and Linux. KJV, LXX/TR and the Ukrainian Ohienko Bible with footnotes are ready to read.</p>
-                </div>
-                <div>
-                    <h3>What comes next</h3>
-                    <p>Allusion search, Russian and Spanish Bible modules, and offline study. The study package on Revelation 1:1-3 is planned for 1.0.9, the full prologue (1:1-8) for 1.0.10, and the first studies in the seven churches section (1:9-3:22) from 1.0.11. Manuscript acquisition and annotation, new languages, outreach and platform work continue in parallel.</p>
-                </div>
-            </div>
-            <p class="roadmap-note">The roadmap shows indicative dates and the conditions that affect them.</p>
-            <a class="roadmap-details" href="https://github.com/karnauhov/Revelation/blob/main/ROADMAP.en.md">Open the detailed roadmap on GitHub</a>
-        </div>
-
-        <!-- Slide 8: Missionary Aspect -->
-        <div class="slide" id="mission">
-            <div class="mission-section">
-                <h2>🕊️ Missionary Project</h2>
-                <h3>"Go and teach all nations"</h3>
-                <p>This is not just an application - it is an ambitious missionary project on a global scale.</p>
-                
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <img src="3angels.png" width="48" height="48">
-                        <h3>Three Angels' Message</h3>
-                        <p>Studying the most important prophecies of the Book of Revelation, including the messages of the three angels</p>
-                    </div>
-                    <div class="feature-card">
-                        <img src="world.png" width="48" height="48">
-                        <h3>Global Reach</h3>
-                        <p>Introducing Christians of all denominations, representatives of other religions, and even non-believers to the message of Revelation</p>
-                    </div>
-                </div>
-
-                <p>Over time we hope to share completed studies in more languages and regions, guided by reader interest and what we can support.</p>
-            </div>
-        </div>
-
-        <!-- Slide 9: Call to Action -->
-        <div class="slide" id="join">
-            <h2>Read, share, or send feedback</h2>
-            <p>Try the app and tell us where reading or study could be easier. If a passage helps you, share it with someone who might want to read it too.</p>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>🤝 Ways to support the project</h3>
-                    <p>• 🙏 Pray for the project<br>
-                    • 📢 Share <a href="https://www.revelation.website/demo/en.html" target="_blank">this presentation</a><br>
-                    • 💳 Become a sponsor via <a href="https://waygiver.com/campaigns/3333" target="_blank">WayGiver</a><br>
-                    • 👨‍💻 Participate in development on <a href="https://github.com/karnauhov/Revelation" target="_blank">GitHub</a><br>
-                    • 📐 Test the application<br>
-                    • 📝 Create content<br>
-                    • 🌍 Participate in translations<br>
-                    • 💬 Report a problem or suggest an improvement on <a href="https://github.com/karnauhov/Revelation/issues" target="_blank">GitHub</a></p>
-                </div>
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>📩 Contacts</h3>
-                    <p><a href="https://ai11.link">AI11</a><br>
-                    Email: <a href="mailto:ok.ai11.link@gmail.com">ok.ai11.link@gmail.com</a><br>
-                    Phone: +38(067)787-2617</p>
-                </div>
-            </div>
-
-            <a href="https://github.com/karnauhov/Revelation" target="_blank" class="cta-button">Project on GitHub</a>
-            <a href="../index.html" target="_blank" class="cta-button">View Current Version</a>
-            <p>🙏 Thank you very much for your interest 🙏</p>
-        </div>
-    </div>
-
-    <div class="navigation">
-        <div class="nav-dot active" onclick="scrollToSlide(0)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(1)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(2)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(3)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(4)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(5)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(6)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(7)"></div>
-        <div class="nav-dot" onclick="scrollToSlide(8)"></div>
-    </div>
-
-    <script>
-        async function loadLanguages() {
-            try {
-                const response = await fetch('languages.json');
-                const languages = await response.json();
-                const select = document.getElementById('language-select');
-                languages.forEach(lang => {
-                    const option = document.createElement('option');
-                    option.value = lang.code;
-                    option.textContent = lang.name;
-                    select.appendChild(option);
-                });
-                const currentLang = document.documentElement.lang;
-                select.value = currentLang;
-            } catch (error) {
-                console.error('Error loading languages:', error);
-            }
-        }
-        loadLanguages();
-
-        const slides = document.querySelectorAll('.slide');
-        const navDots = document.querySelectorAll('.nav-dot');
-        let currentSlide = 0;
-
-        function scrollToSlide(index) {
-            slides[index].scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-            
-            navDots.forEach((dot, i) => {
-                dot.classList.toggle('active', i === index);
-            });
-            
-            currentSlide = index;
-        }
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
-                if (currentSlide < slides.length - 1) {
-                    scrollToSlide(currentSlide + 1);
-                }
-            } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-                if (currentSlide > 0) {
-                    scrollToSlide(currentSlide - 1);
-                }
-            }
-        });
-
-        // Update navigation on scroll
-        window.addEventListener('scroll', () => {
-            const scrollPosition = window.scrollY;
-            const windowHeight = window.innerHeight;
-            
-            slides.forEach((slide, index) => {
-                const slideTop = slide.offsetTop;
-                const slideBottom = slideTop + slide.offsetHeight;
-                
-                if (scrollPosition >= slideTop - windowHeight/2 && 
-                    scrollPosition < slideBottom - windowHeight/2) {
-                    navDots.forEach((dot, i) => {
-                        dot.classList.toggle('active', i === index);
-                    });
-                    currentSlide = index;
-                }
-            });
-        });
-
-        // Smooth animations on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animationPlayState = 'running';
-                }
-            });
-        }, observerOptions);
-
-        slides.forEach(slide => {
-            observer.observe(slide);
-        });
-
-        // Language selection function
-        document.getElementById('language-select').addEventListener('change', function() {
-            var lang = this.value;
-            window.location.href = lang + '.html';
-        });
-    </script>
+<p class="thanks"><svg aria-hidden="true" class="icon i-pray" focusable="false"><use href="art/controls.svg#pray"></use></svg>Thank you for your interest!</p>
+</section>
+</div>
+</main>
+<footer class="wrap">
+  <a href="https://ai11.link" target="_blank" rel="noopener">AI11</a>
+  <a href="https://github.com/karnauhov/Revelation" target="_blank" rel="noopener"><span aria-hidden="true" class="glyph g-github"></span>GitHub</a>
+  <a href="mailto:ok.ai11.link@gmail.com?subject=Revelation%20demo%20en"><svg class="icon i-mail" aria-hidden="true" focusable="false"><use href="art/controls.svg#mail"/></svg>Send feedback</a>
+  <a href="#title">Back to top<svg class="icon i-up" aria-hidden="true" focusable="false"><use href="art/controls.svg#up"/></svg></a>
+</footer>
 </body>
 </html>

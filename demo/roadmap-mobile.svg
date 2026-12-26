@@ -8,15 +8,15 @@
   <g id="features" fill="none" stroke="#77D5FF" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-12-8h24v16h-24zM-12-2h24M-7-5h1m3 0h1M-5 4l4 3 6-6" transform="translate(33 70) scale(.75)" stroke-width="2.25"/>
     <text x="54" y="77" stroke="none" fill="#e9f0ff" font-family="Arial, sans-serif" font-size="22" font-weight="700">App</text>
-    <path d="M30 105H180" stroke-width="2.5" opacity=".81"/>
-    <path d="M180 105H449" stroke-width="2" stroke-dasharray="4 6" opacity=".69"/>
+    <path d="M30 105H234" stroke-width="2.5" opacity=".81"/>
+    <path d="M234 105H449" stroke-width="2" stroke-dasharray="4 6" opacity=".69"/>
     <circle cx="45" cy="105" r="5.5" fill="#77D5FF" stroke="#121c35" stroke-width="2"/>
     <text x="45" y="130" text-anchor="middle" fill="#e9f0ff" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">A1</text>
     <circle cx="99" cy="105" r="5.5" fill="#77D5FF" stroke="#121c35" stroke-width="2"/>
     <text x="99" y="130" text-anchor="middle" fill="#e9f0ff" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">A2</text>
     <circle cx="153" cy="105" r="5.5" fill="#77D5FF" stroke="#121c35" stroke-width="2"/>
     <text x="153" y="130" text-anchor="middle" fill="#e9f0ff" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">A3</text>
-    <circle cx="207" cy="105" r="5.5" fill="#121c35" stroke="#77D5FF" stroke-width="2"/>
+    <circle cx="207" cy="105" r="5.5" fill="#77D5FF" stroke="#121c35" stroke-width="2"/>
     <text x="207" y="130" text-anchor="middle" fill="#e9f0ff" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">A4</text>
     <circle cx="261" cy="105" r="5.5" fill="#121c35" stroke="#77D5FF" stroke-width="2"/>
     <text x="261" y="130" text-anchor="middle" fill="#e9f0ff" stroke="none" font-family="Arial, sans-serif" font-size="19" font-weight="700">A5</text>

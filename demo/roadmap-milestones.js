@@ -18,7 +18,7 @@ globalThis.revelationRoadmapMilestones = {
   },
   "A2": {
     "wide": [
-      28.3333,
+      25.0,
       17.0079
     ],
     "narrow": [
@@ -34,7 +34,7 @@ globalThis.revelationRoadmapMilestones = {
   },
   "A3": {
     "wide": [
-      35.25,
+      30.5,
       17.0079
     ],
     "narrow": [
@@ -50,7 +50,7 @@ globalThis.revelationRoadmapMilestones = {
   },
   "A4": {
     "wide": [
-      44.1667,
+      36.0,
       17.0079
     ],
     "narrow": [
@@ -58,10 +58,10 @@ globalThis.revelationRoadmapMilestones = {
       15.2797
     ],
     "text": {
-      "en": "Search for Old Testament allusions.",
-      "es": "Buscar alusiones del Antiguo Testamento.",
-      "uk": "Шукати старозавітні алюзії.",
-      "ru": "1.0.9: искать ветхозаветные аллюзии."
+      "en": "Old Testament allusion search is available in 1.0.9.",
+      "es": "La búsqueda de alusiones al Antiguo Testamento está disponible desde la versión 1.0.9.",
+      "uk": "Пошук алюзій на Старий Завіт доступний із версії 1.0.9.",
+      "ru": "Поиск аллюзий на Ветхий Завет доступен с версии 1.0.9."
     }
   },
   "A5": {

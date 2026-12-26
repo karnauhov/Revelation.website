@@ -63,6 +63,8 @@
             const anchor = document.createElement('a');
             anchor.className = 'roadmap-node';
             anchor.href = documentUrl + '#' + code.toLowerCase();
+            anchor.target = '_blank';
+            anchor.rel = 'noopener';
             anchor.dataset.hint = code + ' · ' + detail;
             anchor.setAttribute('aria-label', anchor.dataset.hint);
             anchor.addEventListener('pointerenter', (event) => {
